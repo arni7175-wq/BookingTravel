@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up{% endblock %}
+{% block content %}
+<!-- Back to Home button removed -->
+<section class="min-h-screen flex items-center justify-center bg-gradient-to-br from-blue-900 via-blue-600 to-purple-400 py-8">
+    <div class="w-full max-w-md bg-white/95 rounded-lg shadow-2xl p-10">
+        <h2 class="text-3xl font-extrabold text-primary mb-6 text-center">Sign Up</h2>
+        <form method="POST" class="space-y-4">
+            <div>
+                <label for="name" class="block text-gray-700">Name</label>
+                <input type="text" id="name" name="name" required class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            <div>
+                <label for="phone" class="block text-gray-700">Phone Number</label>
+                <input type="text" id="phone" name="phone" required class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            <div>
+                <label for="password" class="block text-gray-700">Password</label>
+                <input type="password" id="password" name="password" required class="w-full px-3 py-2 border rounded focus:outline-none focus:ring-2 focus:ring-primary">
+            </div>
+            <button type="submit" class="w-full bg-primary text-white py-2 rounded font-bold hover:bg-blue-800 transition">Sign Up</button>
+        </form>
+        <p class="mt-4 text-center text-gray-600">Already have an account? <a href="/login" class="text-primary hover:underline">Login</a></p>
+    </div>
+</section>
+{% endblock %}

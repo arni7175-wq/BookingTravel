@@ -1,0 +1,220 @@
+{% extends 'base.html' %}
+{% block title %}Book My Trip{% endblock %}
+{% block content %}
+<!-- Back to Home button removed -->
+<div class="relative min-h-screen flex flex-col items-center justify-center bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1200&q=80');">
+    <div class="absolute inset-0 bg-black bg-opacity-50"></div>
+    <div class="relative z-10 w-full max-w-lg mx-auto mt-16 mb-8">
+        <div class="bg-white/90 rounded-lg shadow-lg p-8">
+            <h1 class="text-3xl font-bold text-center text-gray-800 mb-2 tracking-wide">BOOK MY TRIP</h1>
+            <p class="text-center text-gray-500 mb-6 text-sm">Offers a quick and easy way to book tickets online</p>
+            <form method="post" class="space-y-4" onsubmit="return validateForm();">
+                <input type="hidden" name="status" value="Bus">
+                <div>
+                    <input type="text" name="name" placeholder="Customer Name" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                </div>
+                <div>
+                    <input type="text" name="phone_number" placeholder="Mobile Number (e.g. +91994026XXXX)" pattern="\+\d{10,15}" title="Enter number in format +91994026XXXX" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                </div>
+                <div>
+                    <input type="date" name="date" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1">Bus Name</label>
+                    <select name="bus_name" id="bus_name" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select Bus Name</option>
+                    </select>
+                </div>
+                <!-- Source State/City -->
+                <label class="block text-gray-700 font-semibold mb-1">Source</label>
+                <div class="flex gap-4 mb-2">
+                    <select name="source_state" id="source_state" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select Source State</option>
+                    </select>
+                    <select name="source_city" id="source_city" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select Source City</option>
+                    </select>
+                </div>
+                <!-- Destination State/City -->
+                <label class="block text-gray-700 font-semibold mb-1 mt-2">Destination</label>
+                <div class="flex gap-4 mb-2">
+                    <select name="destination_state" id="destination_state" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select Destination State</option>
+                    </select>
+                    <select name="destination_city" id="destination_city" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="">Select Destination City</option>
+                    </select>
+                </div>
+
+                <div class="flex gap-4">
+                    <select name="adults" id="adults" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required onchange="updateSeats()">
+                        <option value="">Adults</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                    <select name="children" id="children" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" onchange="updateSeats()">
+                        <option value="">Children</option>
+                        <option value="0">0</option>
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-gray-700 font-semibold mb-1">Bus Operator</label>
+                    <select name="provider" id="provider" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required onchange="updateBusNames()">
+                        <option value="Road Travels">Road Travels</option>
+                        <option value="GD Transport">GD Transport</option>
+                        <option value="Express Bus">Express Bus</option>
+                        <option value="Super Deluxe">Super Deluxe</option>
+                    </select>
+                </div>
+                <input type="hidden" name="seats" id="seats" value="">
+                <div class="flex gap-4">
+                    <input type="number" name="price" id="price" placeholder="Price" min="0" step="0.01" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" readonly>
+                    <select name="currency" id="currency" class="w-full px-4 py-2 rounded bg-gray-100 border focus:outline-none focus:ring-2 focus:ring-blue-400" required>
+                        <option value="INR">INR</option>
+                        <option value="USD">USD</option>
+                        <option value="EUR">EUR</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full bg-teal-700 text-white py-2 rounded hover:bg-teal-800 transition">Submit</button>
+            </form>
+            <a href="/dashboard/{{ user_id }}" class="block mt-6 text-center text-blue-600 hover:underline">Back to Dashboard</a>
+        </div>
+    </div>
+</div>
+<script>
+// Bus names for each operator
+const busNamesByOperator = {
+    'Road Travels': ['RT Express', 'RT Deluxe', 'RT Sleeper'],
+    'GD Transport': ['GD Classic', 'GD Comfort', 'GD Sleeper'],
+    'Express Bus': ['Express 1', 'Express 2', 'Express Night'],
+    'Super Deluxe': ['Super Star', 'Super AC', 'Super Sleeper']
+};
+
+function updateBusNames() {
+    const operator = document.getElementById('provider').value;
+    const busNameSelect = document.getElementById('bus_name');
+    busNameSelect.innerHTML = '<option value="">Select Bus Name</option>';
+    if (busNamesByOperator[operator]) {
+        busNamesByOperator[operator].forEach(function(name) {
+            const opt = document.createElement('option');
+            opt.value = name;
+            opt.textContent = name;
+            busNameSelect.appendChild(opt);
+        });
+    }
+}
+
+// Initialize bus names on page load
+document.addEventListener('DOMContentLoaded', function() {
+    updateBusNames();
+});
+// States and cities data (sample, can be expanded)
+const statesAndCities = {
+    'Tamil Nadu': ['Chennai', 'Coimbatore', 'Madurai', 'Tiruchirappalli'],
+    'Karnataka': ['Bengaluru', 'Mysuru', 'Mangaluru', 'Hubballi'],
+    'Maharashtra': ['Mumbai', 'Pune', 'Nagpur', 'Nashik'],
+    'Delhi': ['New Delhi', 'Dwarka', 'Rohini', 'Saket'],
+    'West Bengal': ['Kolkata', 'Howrah', 'Durgapur', 'Siliguri'],
+    'Uttar Pradesh': ['Lucknow', 'Kanpur', 'Agra', 'Varanasi'],
+    'Gujarat': ['Ahmedabad', 'Surat', 'Vadodara', 'Rajkot'],
+    'Kerala': ['Kochi', 'Thiruvananthapuram', 'Kozhikode', 'Thrissur'],
+    'Telangana': ['Hyderabad', 'Warangal', 'Nizamabad', 'Karimnagar'],
+    'Rajasthan': ['Jaipur', 'Jodhpur', 'Udaipur', 'Kota']
+};
+
+function populateStates(selectId) {
+    const select = document.getElementById(selectId);
+    select.innerHTML = '<option value="">Select State</option>';
+    Object.keys(statesAndCities).forEach(state => {
+        const opt = document.createElement('option');
+        opt.value = state;
+        opt.textContent = state;
+        select.appendChild(opt);
+    });
+}
+function populateCities(stateSelectId, citySelectId) {
+    const state = document.getElementById(stateSelectId).value;
+    const citySelect = document.getElementById(citySelectId);
+    citySelect.innerHTML = '<option value="">Select City</option>';
+    if (statesAndCities[state]) {
+        statesAndCities[state].forEach(city => {
+            const opt = document.createElement('option');
+            opt.value = city;
+            opt.textContent = city;
+            citySelect.appendChild(opt);
+        });
+    }
+}
+document.addEventListener('DOMContentLoaded', function() {
+    populateStates('source_state');
+    populateStates('destination_state');
+    document.getElementById('source_state').addEventListener('change', function() {
+        populateCities('source_state', 'source_city');
+    });
+    document.getElementById('destination_state').addEventListener('change', function() {
+        populateCities('destination_state', 'destination_city');
+    });
+});
+
+
+function updateSeats() {
+    const adults = parseInt(document.getElementById('adults').value) || 0;
+    const children = parseInt(document.getElementById('children').value) || 0;
+    document.getElementById('seats').value = adults + children;
+    updatePrice();
+}
+
+function updatePrice() {
+    // Example: 1 adult = 100, 1 child = 50
+    const adults = parseInt(document.getElementById('adults').value) || 0;
+    const children = parseInt(document.getElementById('children').value) || 0;
+    let price = (adults * 100) + (children * 50);
+    document.getElementById('price').value = price;
+}
+
+document.getElementById('adults').addEventListener('change', updatePrice);
+document.getElementById('children').addEventListener('change', updatePrice);
+
+function validateForm() {
+        const form = document.forms[0];
+        if (!form.status.value) {
+                alert('Please select a mode of transport.');
+                return false;
+        }
+        if (!form.name.value.trim()) {
+                alert('Please enter your name.');
+                return false;
+        }
+        if (!form.date.value) {
+                alert('Please select a date.');
+                return false;
+        }
+        if (!form.source_state.value || !form.source_city.value) {
+                alert('Please select source state and city.');
+                return false;
+        }
+        if (!form.destination_state.value || !form.destination_city.value) {
+                alert('Please select destination state and city.');
+                return false;
+        }
+        if (!form.class.value) {
+                alert('Please select a class.');
+                return false;
+        }
+        if (!form.adults.value) {
+                alert('Please select number of adults.');
+                return false;
+        }
+        updateSeats();
+        return true;
+}
+</script>
+{% endblock %}

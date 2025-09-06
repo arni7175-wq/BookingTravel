@@ -1,0 +1,33 @@
+
+{% extends 'base.html' %}
+{% block title %}Daily Travel Booking System{% endblock %}
+{% block content %}
+<!-- We Have Section -->
+<section class="w-full max-w-6xl mx-auto mt-[-60px] z-20 relative">
+    <div class="bg-white/90 rounded-lg shadow-lg px-6 py-10">
+        <h2 class="text-3xl font-bold text-center text-primary mb-8">We Have</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div class="flex flex-col items-center bg-white rounded-lg shadow p-6 hover:shadow-xl transition">
+                <img src="https://img.icons8.com/ios-filled/100/1e40af/bus.png" alt="Luxury Bus" class="h-20 mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Luxury Bus</h3>
+                <p class="text-gray-500 text-sm text-center">Spacious, air-conditioned, and comfortable for long journeys.</p>
+            </div>
+            <div class="flex flex-col items-center bg-white rounded-lg shadow p-6 hover:shadow-xl transition">
+                <img src="https://img.icons8.com/ios-filled/100/1e40af/bus.png" alt="Express Bus" class="h-20 mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Express Bus</h3>
+                <p class="text-gray-500 text-sm text-center">Fast and reliable service for your daily commute.</p>
+            </div>
+            <div class="flex flex-col items-center bg-white rounded-lg shadow p-6 hover:shadow-xl transition">
+                <img src="https://img.icons8.com/ios-filled/100/1e40af/bus.png" alt="Mini Bus" class="h-20 mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Mini Bus</h3>
+                <p class="text-gray-500 text-sm text-center">Perfect for small groups and city travel.</p>
+            </div>
+            <div class="flex flex-col items-center bg-white rounded-lg shadow p-6 hover:shadow-xl transition">
+                <img src="https://img.icons8.com/ios-filled/100/1e40af/bus.png" alt="Sleeper Bus" class="h-20 mb-4">
+                <h3 class="text-lg font-semibold text-gray-800 mb-2">Sleeper Bus</h3>
+                <p class="text-gray-500 text-sm text-center">Enjoy overnight journeys with comfort and privacy.</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
